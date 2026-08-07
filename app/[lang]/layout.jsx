@@ -138,9 +138,10 @@ export default function RootLayout({ children, params }) {
   return (
     <html lang={lang} suppressHydrationWarning className={`${inter.variable} ${heading.variable}`}>
       <body className="font-sans">
+        {/* Standard ist HELL – Dark Mode nur, wenn der Besucher ihn aktiv gewählt hat */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
+            __html: `(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}})();`,
           }}
         />
         <script
