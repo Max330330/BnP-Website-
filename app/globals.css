@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bnp-green: #113b24;
+  --bnp-gray: #b4b4b4;
+  --bnp-gold: #e2c015;
+
+  /* Semantische Theme-Tokens (Light) */
+  --page: #ffffff;        /* Standard-Seitenhintergrund */
+  --page-2: #fbfcfb;      /* leicht abgesetzte Abschnitte */
+  --surface: #f7f8f6;     /* Karten / Panels */
+  --surface-2: #f3f4f2;   /* Laufband / Stat-Boxen */
+  --map-panel: #f6faf8;   /* Karten-Panel */
+  --text: #1f2421;        /* Fließtext */
+  --text-strong: #3a403b; /* kräftiger Fließtext */
+  --text-muted: #4b524d;  /* sekundärer Text */
+  --text-soft: #6b6f6c;   /* tertiärer Text */
+  --heading: #113b24;     /* grüne Überschriften */
+  --gold-ink: #8a7500;    /* Gold als Textfarbe auf hellem Grund (WCAG-konform) */
+  --border: rgba(0, 0, 0, 0.06);
+  --border-2: rgba(0, 0, 0, 0.1);
+  --header-bg: rgba(255, 255, 255, 0.9);
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0c1410;
+  --page-2: #0f1a14;
+  --surface: #15211b;
+  --surface-2: #1a2620;
+  --map-panel: #0f1a14;
+  --text: #e7ece9;
+  --text-strong: #d6ded9;
+  --text-muted: #aab4ae;
+  --text-soft: #8a948e;
+  --heading: #f1f5f3;
+  --gold-ink: #e2c015;    /* auf dunklem Grund darf das Marken-Gold leuchten */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-2: rgba(255, 255, 255, 0.14);
+  --header-bg: rgba(12, 20, 16, 0.96);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis Smooth-Scrolling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hero: langsamer Ken-Burns-Zoom */
+@keyframes bnp-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* Weltkarte: belieferte Länder leuchten gestaffelt auf */
+@keyframes bnp-light {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  background: var(--page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Überschriften: moderne Sans (Manrope) mit leicht engerer Laufweite (Apple-Look) */
+.font-serif {
+  letter-spacing: -0.02em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark Mode: die im Projekt verwendeten festen Farbwerte (Tailwind-   */
+/* Utilities) werden im Dark Mode auf die Theme-Tokens umgemappt, ohne */
+/* jede Komponente einzeln anzufassen. Grüne Akzentflächen (Hero, CTA, */
+/* Footer, Seitenköpfe) bleiben bewusst grün.                          */
+/* ------------------------------------------------------------------ */
+.dark .bg-white {
+  background-color: var(--surface) !important;
+}
+.dark .bg-white\/90,
+.dark .bg-white\/95 {
+  background-color: var(--header-bg) !important;
+}
+.dark .bg-\[\#f7f8f6\] {
+  background-color: var(--surface) !important;
+}
+.dark .bg-\[\#f6faf8\] {
+  background-color: var(--map-panel) !important;
+}
+.dark .text-\[\#1f2421\] {
+  color: var(--text) !important;
+}
+.dark .text-\[\#3a403b\] {
+  color: var(--text-strong) !important;
+}
+.dark .text-\[\#4b524d\] {
+  color: var(--text-muted) !important;
+}
+.dark .text-\[\#6b6f6c\] {
+  color: var(--text-soft) !important;
+}
+.dark .border-black\/5 {
+  border-color: var(--border) !important;
+}
+.dark .border-black\/10 {
+  border-color: var(--border-2) !important;
+}
+/* Alle Überschriften nutzen die .font-serif-Utility → einheitlich umfärben */
+.dark .font-serif {
+  color: var(--heading) !important;
+}
+/* Formularfelder */
+.dark input,
+.dark textarea,
+.dark select {
+  color: var(--text);
+  border-color: var(--border-2);
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--text-soft);
+}
+/* dezenter Hover auf hellen Flächen im Dark Mode */
+.dark .hover\:bg-black\/5:hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Systemeinstellung „Bewegung reduzieren“: CSS-Animationen/Übergänge sofort beenden */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

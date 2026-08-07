@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Study: Spare Parts Logistics for the Mining Sector – BNP Logistics</title>
+<meta name="description" content="Specialised in spare parts logistics for the mining sector: time-critical transport of spare parts from Germany to a gold mine in Western Australia – by air freight and road, seven days to the mine.">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://bnp-logistics.com/en/referenzprojekt">
+<meta property="og:url" content="https://bnp-logistics.com/en/referenzprojekt">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case Study: Spare Parts Logistics for the Mining Sector – BNP Logistics">
+<meta property="og:description" content="Time-critical transport of spare parts from Germany to a gold mine in Western Australia – by air freight and road, seven days to the mine.">
+<meta property="og:image" content="https://bnp-logistics.com/og.png">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Lokal gehostete Fonts (DSGVO: kein Request an Google) – Variable Fonts, latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/inter-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url('/fonts/manrope-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+</style>
+<style>
+:root{
+  --ink:#0A2115;
+  --green:#113B24;
+  --green-mid:#1B5033;
+  --ochre:#E2C015;
+  --gold:#E2C015;
+  --stone:#F4F5F2;
+  --stone-dim:#E6E7E4;
+  --gray:#B4B4B4;
+
+  --display:'Manrope',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'Inter',system-ui,sans-serif;
+
+  --pad:clamp(1.25rem,5vw,5rem);
+  --wide:1140px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--green);
+  color:var(--stone);
+  font-family:var(--body);
+  font-size:clamp(1rem,0.96rem + 0.2vw,1.125rem);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:var(--wide);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:.7rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
+
+/* ---------- HERO ---------- */
+.hero{background:var(--ink);padding-top:clamp(3rem,9vw,7rem);padding-bottom:clamp(3rem,7vw,5rem);border-bottom:1px solid rgba(234,232,225,.14)}
+.hero .eyebrow{color:var(--gold);display:block;margin-bottom:clamp(1.75rem,5vw,3rem)}
+.hero h1{
+  font-size:clamp(2.1rem,1.1rem + 4.4vw,4.6rem);
+  max-width:17ch;
+  color:#fff;
+}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-sub{
+  max-width:52ch;
+  margin:clamp(1.5rem,3vw,2.25rem) 0 0;
+  color:var(--stone);
+  opacity:.85;
+  font-size:clamp(1.05rem,1rem + 0.35vw,1.3rem);
+}
+
+/* route strip */
+.route{
+  margin-top:clamp(2.5rem,6vw,4.5rem);
+  border-top:1px solid rgba(234,232,225,.18);
+  padding-top:1.5rem;
+  font-family:var(--mono);
+  font-size:.78rem;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:1rem;
+  align-items:center;
+}
+.route-node .place{display:block;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:500}
+.route-node .coord{display:block;color:var(--gray);margin-top:.35rem;font-size:.72rem}
+.route-node .clock{display:block;color:var(--gold);margin-top:.5rem;font-size:.72rem;letter-spacing:.06em}
+.route-node.to{text-align:right}
+.route-line{display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--gray);font-size:.68rem;letter-spacing:.1em}
+.route-line span{white-space:nowrap}
+.route-line i{display:block;width:clamp(40px,12vw,150px);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ---------- GENERIC SECTIONS ---------- */
+section{padding-top:clamp(3.5rem,8vw,7rem);padding-bottom:clamp(3.5rem,8vw,7rem)}
+.paper{background:var(--stone);color:var(--ink)}
+.paper .eyebrow{color:var(--ochre)}
+.dark .eyebrow{color:var(--gold)}
+.sec-head{max-width:26ch;margin:1rem 0 0}
+.sec-head.paper-h{color:var(--ink)}
+h2{font-size:clamp(1.7rem,1.2rem + 2.1vw,3rem)}
+
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(2rem,5vw,4.5rem);margin-top:clamp(2rem,4vw,3.25rem)}
+.cols p{margin:0 0 1.15em}
+.cols p:last-child{margin-bottom:0}
+
+.aside{
+  border-left:2px solid var(--ochre);
+  padding-left:1.5rem;
+  align-self:start;
+}
+.aside h3{font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.75rem}
+.aside p{font-size:.95rem;opacity:.82}
+
+/* ---------- APPROACH ---------- */
+.dark{background:var(--green)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,3vw,2.5rem);margin-top:clamp(2rem,4vw,3.25rem)}
+.lane{border-top:2px solid;padding-top:1.25rem}
+.lane.air{border-color:var(--gold)}
+.lane.sea{border-color:var(--ochre)}
+.lane .tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.lane.air .tag{color:var(--gold)}
+.lane.sea .tag{color:var(--ochre)}
+.lane h3{font-size:1.25rem;margin:.6rem 0 .65rem;color:#fff}
+.lane p{margin:0;font-size:.97rem;opacity:.85}
+
+/* ---------- TIMELINE (signature) ---------- */
+.tl{margin-top:clamp(2.5rem,5vw,4rem);position:relative}
+.tl-item{
+  position:relative;
+  padding-left:clamp(3.25rem,7vw,6rem);
+  padding-bottom:clamp(2.25rem,4vw,3.25rem);
+}
+.tl-item::before{ /* spine */
+  content:"";
+  position:absolute;
+  left:clamp(1rem,2.4vw,2rem);
+  top:.55rem;
+  bottom:-.55rem;
+  width:2px;
+  background:var(--gold);
+}
+.tl-item::after{ /* node */
+  content:"";
+  position:absolute;
+  left:calc(clamp(1rem,2.4vw,2rem) - 5px);
+  top:.4rem;
+  width:12px;height:12px;
+  border-radius:50%;
+  background:var(--stone);
+  border:2px solid var(--gold);
+}
+.tl-item.sea::before{background:none;border-left:2px dashed var(--ochre);width:0}
+.tl-item.sea::after{border-color:var(--ochre)}
+.tl-item:last-child{padding-bottom:0}
+
+.tl-day{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ochre);font-weight:500}
+.tl-item.sea .tl-day{color:var(--ochre)}
+.tl-clock{font-family:var(--mono);font-size:.68rem;color:#7A7669;margin-top:.3rem;letter-spacing:.05em}
+.tl-item h3{font-size:clamp(1.15rem,1rem + .5vw,1.45rem);margin:.6rem 0 .55rem;color:var(--ink)}
+.tl-item p{margin:0;max-width:62ch;font-size:.99rem;color:#2B3A31}
+
+/* the sea lane escaping the frame */
+.tl-tail{
+  position:relative;
+  padding-left:clamp(3.25rem,7vw,6rem);
+  margin-top:-.25rem;
+}
+.tl-tail::before{
+  content:"";
+  position:absolute;
+  left:clamp(1rem,2.4vw,2rem);
+  top:-3.25rem;
+  height:3.6rem;
+  border-left:2px dashed var(--ochre);
+}
+.tl-tail .note{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+
+/* ---------- HÜRDEN ---------- */
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,3vw,2.75rem);margin-top:clamp(2rem,4vw,3.25rem)}
+.card{border-top:1px solid rgba(234,232,225,.28);padding-top:1.25rem}
+.card .num{font-family:var(--mono);font-size:.7rem;color:var(--ochre);letter-spacing:.14em}
+.card h3{font-size:1.12rem;margin:.55rem 0 .6rem;color:#fff}
+.card p{margin:0;font-size:.95rem;opacity:.82}
+
+/* ---------- AUTHOR ---------- */
+.author{border-left:2px solid var(--gold);padding-left:clamp(1.25rem,3vw,2rem);max-width:60ch;margin-top:clamp(2rem,4vw,3rem)}
+.author p{margin:0 0 1em;font-size:1.05rem}
+.author .sig{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);opacity:.9}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--ink);text-align:left}
+.cta h2{color:#fff;max-width:20ch}
+.btn{
+  display:inline-block;
+  margin-top:2rem;
+  background:var(--gold);
+  color:var(--ink);
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1rem;
+  letter-spacing:-.01em;
+  padding:.95rem 2rem;
+  text-decoration:none;
+  transition:transform .18s ease,background .18s ease;
+}
+.btn:hover{background:#F2D437;transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--stone);outline-offset:3px}
+
+.disclaimer{
+  border-top:1px solid rgba(234,232,225,.16);
+  margin-top:clamp(3rem,6vw,5rem);
+  padding-top:1.5rem;
+  font-family:var(--mono);
+  font-size:.7rem;
+  line-height:1.75;
+  color:var(--gray);
+  max-width:76ch;
+  letter-spacing:.02em;
+}
+
+/* ---------- MOTION ---------- */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .cols,.lanes,.grid4{grid-template-columns:1fr}
+  .route{grid-template-columns:1fr;gap:1.5rem;text-align:left}
+  .route-node.to{text-align:left}
+  .route-line{flex-direction:row;align-items:center;gap:.75rem}
+  .route-line i{width:60px}
+  .aside{border-left:none;border-top:2px solid var(--ochre);padding-left:0;padding-top:1.25rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+}
+
+/* ---------- SITE NAV (zurück zur Website) ---------- */
+.site-nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+.site-nav-inner{max-width:var(--wide);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.site-nav-logo{display:inline-flex;align-items:center}
+.site-nav-logo img{height:44px;width:auto;display:block}
+.site-nav-links{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2rem)}
+.site-nav-links a{font-family:var(--body);font-size:.92rem;font-weight:600;color:#1f2421;text-decoration:none;letter-spacing:-.01em;transition:color .15s ease}
+.site-nav-links a:hover{color:var(--green)}
+.site-nav-cta{background:var(--gold);color:var(--green)!important;padding:.62rem 1.2rem;border-radius:8px;transition:transform .15s ease}
+.site-nav-cta:hover{transform:translateY(-1px)}
+.site-nav-cta:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+/* Dropdown (Unternehmen / Company) – öffnet per Hover und Tastatur-Fokus */
+.nav-dd{position:relative}
+.nav-dd>button{display:flex;align-items:center;gap:.35rem;background:none;border:none;cursor:pointer;font-family:var(--body);font-size:.92rem;font-weight:600;color:#1f2421;letter-spacing:-.01em;padding:0;transition:color .15s ease}
+.nav-dd>button:hover{color:var(--green)}
+.nav-dd>button svg{transition:transform .15s ease}
+.nav-dd:hover>button svg,.nav-dd:focus-within>button svg{transform:rotate(180deg)}
+.nav-dd-menu{position:absolute;left:50%;top:100%;transform:translateX(-50%);padding-top:.75rem;display:none;z-index:70}
+.nav-dd:hover .nav-dd-menu,.nav-dd:focus-within .nav-dd-menu{display:block}
+.nav-dd-panel{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:.5rem 0;min-width:13rem;overflow:hidden}
+.nav-dd-panel a{display:block;padding:.62rem 1rem;font-size:.92rem;font-weight:600;color:#1f2421;text-decoration:none;transition:background .15s ease,color .15s ease}
+.nav-dd-panel a:hover{background:rgba(0,0,0,.05);color:var(--green)}
+/* Sprachumschalter mit Flaggen (aktive Sprache: goldener Ring) */
+.nav-langs{display:flex;align-items:center;gap:.4rem}
+.nav-lang{display:flex;height:32px;width:32px;align-items:center;justify-content:center;border-radius:50%;overflow:hidden;border:2px solid transparent;transition:transform .15s ease,opacity .15s ease;opacity:.5}
+.nav-lang:hover{transform:scale(1.05);opacity:.9}
+.nav-lang.active{border-color:var(--gold);opacity:1}
+.nav-lang svg{height:100%;width:100%;object-fit:cover;display:block}
+@media (max-width:820px){
+  .nav-dd{display:none}
+  .nav-langs{display:flex}
+}
+@media (max-width:820px){
+  .site-nav-inner{height:62px}
+  .site-nav-logo img{height:36px}
+  .site-nav-links a:not(.site-nav-cta){display:none}
+  .site-nav-cta{padding:.5rem 1rem;font-size:.85rem}
+}
+</style>
+</head>
+<body>
+
+<!-- SITE NAV (back to the website) -->
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a href="/en" class="site-nav-logo" aria-label="Back to the Bausch &amp; Partners Logistics homepage">
+      <img src="/logo.png" alt="Bausch &amp; Partners Logistics">
+    </a>
+    <nav class="site-nav-links" aria-label="Main navigation">
+      <a href="/en/leistungen">Services</a>
+      <a href="/en/branchen">Industries</a>
+      <div class="nav-dd">
+        <button type="button" aria-haspopup="menu">Company <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-menu" role="menu">
+          <div class="nav-dd-panel">
+            <a href="/en/ueber-uns" role="menuitem">About Us</a>
+            <a href="/en/karriere" role="menuitem">Careers</a>
+            <a href="/en/nachhaltigkeit" role="menuitem">Sustainability</a>
+          </div>
+        </div>
+      </div>
+      <a href="/en/kontakt">Contact</a>
+      <div class="nav-langs" aria-label="Sprache / Language">
+        <a href="/referenzprojekt" class="nav-lang" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg></a>
+        <a href="/en/referenzprojekt" class="nav-lang active" title="English" aria-label="English" aria-current="true"><svg viewBox="0 0 60 36" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 60,36 M60,0 0,36" stroke="#fff" stroke-width="7"/><path d="M0,0 60,36 M60,0 0,36" stroke="#C8102E" stroke-width="3"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="12"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="7"/></svg></a>
+      </div>
+      <a href="/en/kontakt" class="site-nav-cta">Request a quote</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Case Study · Spare Parts Logistics for the Mining Sector</span>
+    <h1 class="rise in">Spare parts from Germany to the mine site. <em>In seven days.</em></h1>
+    <p class="hero-sub rise in">BNP Logistics delivers spare parts to where downtime is most expensive: mine sites in the Australian outback. We specialise in components no one has in stock locally, and in deadlines that cannot be moved. This case study shows a typical operation — a replacement assembly from a German manufacturer to the Goldfields of Western Australia.</p>
+
+    <div class="route">
+      <div class="route-node from">
+        <span class="place">Frankfurt am Main</span>
+        <span class="coord">50°06′N&nbsp;&nbsp;08°41′E</span>
+        <span class="clock">CET / CEST</span>
+      </div>
+      <div class="route-line">
+        <span>approx. 13,300 km</span>
+        <i></i>
+        <span>Air freight + road</span>
+      </div>
+      <div class="route-node to">
+        <span class="place">Kalgoorlie–Boulder</span>
+        <span class="coord">30°45′S&nbsp;&nbsp;121°28′E</span>
+        <span class="clock">AWST&nbsp;+7&nbsp;h (winter) · +6&nbsp;h (summer)</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- AUSGANGSLAGE -->
+<section class="paper">
+  <div class="wrap">
+    <span class="eyebrow">Starting Point</span>
+    <h2 class="sec-head paper-h">Downtime costs more than the freight</h2>
+    <div class="cols rise">
+      <div>
+        <p>At a gold mine east of Kalgoorlie, a key component fails. There is no replacement on the continent — the newly manufactured part comes directly from the manufacturer in southern Germany.</p>
+        <p>Enquiries like this rarely reach us with lead time. They reach us when the machine is already down. From that moment, the maths only runs one way: every day of downtime costs a multiple of the fastest transport option. So the question is never what is cheapest, but what works fastest and most reliably — and where things can go wrong.</p>
+        <p>The flight is not what decides the transit time. What matters is that every handover point works: packaging and load securing, export handling, import into Australia, road on-carriage and site clearance. A single day lost at the wrong point wipes out the fast route.</p>
+        <p>That is exactly what our work is built around: understanding the part technically, planning the transport backwards from the delivery window at the mine, and preparing every interface before the cargo reaches it.</p>
+      </div>
+      <div class="aside">
+        <h3>Why time counts differently here</h3>
+        <p>A mine in the Goldfields runs around the clock in shifts. When a machine is down, the entire downstream process shifts — extraction, haulage, processing. Delays rarely stay where they originated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANSATZ -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">Approach</span>
+    <h2 class="sec-head" style="color:#fff">Planned backwards, from the delivery window at the mine</h2>
+    <p style="max-width:60ch;margin:1.5rem 0 0;opacity:.85">We plan in reverse: from the delivery window at the mine, through on-carriage, import and flight, back to collection at the manufacturer. That way every date is fixed before the part leaves the factory.</p>
+    <div class="lanes rise">
+      <div class="lane air">
+        <span class="tag">Principle 01</span>
+        <h3>One thread, one person responsible</h3>
+        <p>From the enquiry to the handover at the maintenance warehouse, everything runs through one dispatch team and one dedicated contact: collection, export, flight, import and on-carriage without losses at the interfaces — with status updates that come from us, not on request.</p>
+      </div>
+      <div class="lane air">
+        <span class="tag">Principle 02</span>
+        <h3>A contact in the mine&#8217;s time zone</h3>
+        <p>Our contact in Western Australia prepares the import and road on-carriage while Germany is off the clock, and registers the delivery with the site team. The time difference turns from a problem into an advantage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="paper">
+  <div class="wrap">
+    <span class="eyebrow">Timeline</span>
+    <h2 class="sec-head paper-h">Seven days, factory gate to mine</h2>
+
+    <div class="tl">
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 01 · Enquiry</span>
+        <span class="tl-clock">FRA 08:40 CET &nbsp;·&nbsp; Mine 15:40 AWST</span>
+        <h3>Enquiry, alignment, booking</h3>
+        <p>A call from the maintenance team. Within a few hours the route and target date are set, customs and document requirements are clarified with the manufacturer, and the air freight capacity is booked.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 02 · Pre-carriage & Export</span>
+        <span class="tl-clock">Southern Germany &nbsp;·&nbsp; by truck</span>
+        <h3>Collection, load securing, export handling</h3>
+        <p>Packaging matched to the part: threads and sealing faces protected, precision and electronic components secured against shock and vibration, long items and heavy assemblies in the right load unit. In parallel: export customs clearance, packing list, commercial invoice and, where needed, dangerous goods documents for hydraulic oils, batteries or pressure accumulators.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 03 · Departure Frankfurt</span>
+        <span class="tl-clock">FRA cargo terminal</span>
+        <h3>Handover to the airline</h3>
+        <p>Delivery to the cargo terminal, handling, departure. From here, everything converges on a single date: the delivery window at the mine.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 04 · Transit</span>
+        <span class="tl-clock">Transshipment at the hub &nbsp;·&nbsp; In transit</span>
+        <h3>While Germany is off the clock</h3>
+        <p>Our contact in Western Australia sets up the import handling, coordinates the on-carriage and registers the delivery with the site team. What is handed over in Frankfurt in the evening has been processed in Perth by the next morning.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 05 · Arrival Perth</span>
+        <span class="tl-clock">Import &nbsp;·&nbsp; Perth</span>
+        <h3>Import clearance without a lost day</h3>
+        <p>The customs declaration is prepared in advance, including correct tariff classification. The bottleneck here is rarely the authority — it is the clock: set up clearance only after arrival and you miss the departure of the on-carriage, losing a full day.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 06 · On-carriage</span>
+        <span class="tl-clock">Perth → Kalgoorlie &nbsp;·&nbsp; around 600 km</span>
+        <h3>On the road</h3>
+        <p>Loading and the drive along the Great Eastern Highway. Driver details, site induction and the delivery window have long been cleared by this point — a truck without site clearance waits at the gate, no matter how fast it got there.</p>
+      </div>
+
+      <div class="tl-item rise">
+        <span class="tl-day">Day 07 · Delivery</span>
+        <span class="tl-clock">Mine site &nbsp;·&nbsp; AWST</span>
+        <h3>Handover at the maintenance warehouse</h3>
+        <p>Delivery within the agreed window, handover directly to the maintenance team, documented with proof of receipt. The machine goes back into operation.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HÜRDEN -->
+<section class="dark">
+  <div class="wrap">
+    <span class="eyebrow">What matters</span>
+    <h2 class="sec-head" style="color:#fff">Four points where spare parts shipments fail</h2>
+    <div class="grid4 rise">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Plan backwards from the delivery window</h3>
+        <p>The bottleneck is rarely the flight — it is the transitions: export, import, on-carriage, site clearance. If you do not plan backwards from the delivery window, you lose a day at every interface — and make the fastest route slow.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Packaging and load securing</h3>
+        <p>Mining components are rugged in operation and delicate in transit. Threads, sealing faces and fits determine whether the part can be installed after 13,300 kilometres. A damaged thread costs you that same week all over again.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Time difference</h3>
+        <p>Western Australia is several hours ahead of Germany. Reply only the next morning and you lose a full working day. That is why our contact sits in the mine&#8217;s time zone.</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>Dangerous and oversized goods</h3>
+        <p>Hydraulic components, batteries and pressure vessels need correct classification; rods, frames and large-volume assemblies need the right load unit and, where applicable, permits for the road leg. Mistakes here only surface at the terminal — and by then it is too late.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="paper">
+  <div class="wrap">
+    <span class="eyebrow">Background</span>
+    <h2 class="sec-head paper-h">We know the side that is waiting for the part</h2>
+    <div class="author rise" style="border-color:var(--ochre)">
+      <p>I worked in the Australian mining sector for three years as a FIFO mechanic, including for Rio Tinto and BHP. I have stood next to a stopped machine often enough, waiting for a part stuck somewhere between two continents.</p>
+      <p>That is why spare parts for the mining sector are our specialty today. We know how a part has to be packed, secured and cleared through customs so that it arrives at the mine ready to install after 13,300 kilometres — and how to plan the transport so that not a single hour is lost at the wrong handover.</p>
+      <p class="sig">Maximilian Bausch · CEO, Bausch &amp; Partners Logistics GmbH</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">Your Project</span>
+    <h2 class="sec-head" style="color:#fff">Do you have a spare part that cannot wait?</h2>
+    <p style="max-width:52ch;margin:1.5rem 0 0;opacity:.85">Send us the parts list, destination and deadline. You will receive a reliable assessment of transit time, route and costs — including the critical handover points. No boilerplate answers.</p>
+    <a class="btn" href="/en/kontakt">Send enquiry</a>
+  </div>
+</section>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rise');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  items.forEach(function(el){ obs.observe(el); });
+})();
+</script>
+
+</body>
+</html>
