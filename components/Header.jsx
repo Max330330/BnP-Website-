@@ -182,7 +182,9 @@ export default function Header({ lang = 'de' }) {
         <Link href={prefix || '/'} className="flex items-center gap-3" onClick={() => setOpen(false)}>
           {/* Desktop größer (lg:h-16), Leistenhöhe (h-20) bleibt unverändert; Mobil wie gehabt */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Bausch & Partners Logistics" className="h-12 w-auto lg:h-16" />
+          {/* logo-header.png = vorskalierte 256px-Variante (Lanczos) – das
+              6000px-Original wird vom Browser sonst unscharf heruntergerechnet */}
+          <img src="/logo-header.png" alt="Bausch & Partners Logistics" className="h-12 w-auto lg:h-16" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
