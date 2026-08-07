@@ -180,8 +180,9 @@ export default function Header({ lang = 'de' }) {
     <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white/95">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 md:px-12">
         <Link href={prefix || '/'} className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          {/* Desktop größer (lg:h-16), Leistenhöhe (h-20) bleibt unverändert; Mobil wie gehabt */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Bausch & Partners Logistics" className="h-12 w-auto" />
+          <img src="/logo.png" alt="Bausch & Partners Logistics" className="h-12 w-auto lg:h-16" />
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
