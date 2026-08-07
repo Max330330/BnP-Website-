@@ -41,7 +41,10 @@ export default function FreightGlobe({ lang = 'de' }) {
   const t = T[lang] || T.de;
   const wrapRef = useRef(null);
   const globeRef = useRef(null);
-  const [size, setSize] = useState(560);
+  // size = 0, bis die echte Containerbreite gemessen ist – der Globus wird
+  // erst dann gerendert. Ein fester Startwert (früher 560) sprengte auf
+  // schmalen Displays die Spalte und schnitt Globus UND Karte ab.
+  const [size, setSize] = useState(0);
   const [material, setMaterial] = useState(null);
   const [ready, setReady] = useState(false);
 
@@ -50,8 +53,8 @@ export default function FreightGlobe({ lang = 'de' }) {
     const el = wrapRef.current;
     if (!el) return;
     const update = () => {
-      const w = el.clientWidth || 560;
-      setSize(Math.round(Math.min(620, Math.max(300, w))));
+      const w = el.clientWidth;
+      if (w > 0) setSize(Math.round(Math.min(620, w)));
     };
     update();
     const ro = new ResizeObserver(update);
@@ -72,8 +75,11 @@ export default function FreightGlobe({ lang = 'de' }) {
           (f) => f.properties.name !== 'Antarctica'
         );
 
-        const w = 2048;
-        const h = 1024;
+        // Auf Mobilgeräten reicht die halbe Texturauflösung – die Kugel ist
+        // dort ohnehin nur ~330 px groß. Halbiert Bake-Zeit und GPU-Speicher.
+        const isSmall = typeof window !== 'undefined' && window.innerWidth < 640;
+        const w = isSmall ? 1024 : 2048;
+        const h = w / 2;
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
@@ -105,11 +111,11 @@ export default function FreightGlobe({ lang = 'de' }) {
         ctx.fillStyle = 'rgba(226,192,21,0.60)';
         ctx.fill();
 
-        // Feine Landesgrenzen
+        // Feine Landesgrenzen (Linienstärke an Texturauflösung koppeln)
         ctx.beginPath();
         feats.forEach((f) => path(f));
         ctx.strokeStyle = 'rgba(255,255,255,0.10)';
-        ctx.lineWidth = 1.2;
+        ctx.lineWidth = 1.2 * (w / 2048);
         ctx.stroke();
 
         const tex = new THREE.CanvasTexture(canvas);
@@ -200,8 +206,13 @@ export default function FreightGlobe({ lang = 'de' }) {
 
   return (
     <div ref={wrapRef} className="flex w-full justify-center">
-      {/* isolation begrenzt den Compositing-Scope auf diesen Wrapper */}
-      <div className="relative" style={{ width: size, height: size, isolation: 'isolate' }}>
+      {/* isolation begrenzt den Compositing-Scope auf diesen Wrapper.
+          Breite rein über CSS (nie breiter als der Container) – die gemessene
+          Pixelgröße steuert nur die Canvas-Auflösung des Globus. */}
+      <div
+        className="relative w-full"
+        style={{ maxWidth: 620, aspectRatio: '1 / 1', isolation: 'isolate' }}
+      >
         {/* Weicher Glow HINTER der Kugel – radial-gradient statt box-shadow:
             wird einmal gerastert und ist beim Scrollen praktisch kostenlos */}
         <div
@@ -221,7 +232,7 @@ export default function FreightGlobe({ lang = 'de' }) {
           </div>
         )}
 
-        {material && (
+        {material && size > 0 && (
         <Globe
           ref={globeRef}
           width={size}

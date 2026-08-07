@@ -69,8 +69,8 @@ export default function DeferredGlobe({ lang = 'de' }) {
         <FreightGlobe lang={lang} />
       ) : (
         <div
-          className="flex w-full items-center justify-center text-sm"
-          style={{ minHeight: 480, color: 'var(--text-soft)' }}
+          className="mx-auto flex w-full items-center justify-center text-sm"
+          style={{ maxWidth: 620, aspectRatio: '1 / 1', color: 'var(--text-soft)' }}
         >
           {PLACEHOLDER[lang] || PLACEHOLDER.de}
         </div>

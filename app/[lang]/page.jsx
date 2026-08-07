@@ -149,7 +149,9 @@ export default function Home({ params }) {
       </section>
 
       {/* Weltweite Reichweite */}
-      <section id="reichweite" className="px-6 py-20 md:px-12" style={{ background: 'var(--page-2)' }}>
+      {/* overflowX: clip – der Globus-Glow ragt seitlich (transparent) über den
+          Container hinaus und würde auf schmalen Displays sonst Scrollbreite erzeugen */}
+      <section id="reichweite" className="px-6 py-20 md:px-12" style={{ background: 'var(--page-2)', overflowX: 'clip' }}>
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <h2 className="mb-4 font-serif text-3xl font-semibold md:text-4xl" style={{ color: 'var(--heading)' }}>
@@ -163,12 +165,12 @@ export default function Home({ params }) {
           {/* Globus + Detailkarte als ein Segment nebeneinander */}
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* 3D-Globus mit Frachtbögen ab Frankfurt */}
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="min-w-0">
               <DeferredGlobe lang={lang} />
             </Reveal>
 
             {/* 2D-Detailkarte */}
-            <Reveal delay={0.15}>
+            <Reveal delay={0.15} className="min-w-0">
               <div>
                 <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--gold-ink)' }}>
                   {t.reachDetail}
