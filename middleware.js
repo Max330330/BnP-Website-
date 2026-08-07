@@ -41,4 +41,8 @@ export function middleware(request) {
 export const config = {
   // Alles außer Next-Interna, API-Routen und Dateien mit Endung (Bilder, Fonts, …)
   matcher: ['/((?!_next|api|.*\\..*).*)'],
+  // Node.js- statt Edge-Laufzeit (stabil seit Next 15.5): Vercels Edge-Bundling
+  // injizierte eine __dirname-Referenz, die es im Edge-Runtime nicht gibt →
+  // MIDDLEWARE_INVOCATION_FAILED. Unter Node existiert __dirname immer.
+  runtime: 'nodejs',
 };
