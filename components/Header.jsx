@@ -180,11 +180,23 @@ export default function Header({ lang = 'de' }) {
     <header className="sticky top-0 z-50 w-full border-b border-black/5 bg-white/95">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6 md:px-12">
         <Link href={prefix || '/'} className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          {/* Desktop größer (lg:h-16), Leistenhöhe (h-20) bleibt unverändert; Mobil wie gehabt */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {/* logo-header.png = vorskalierte 256px-Variante (Lanczos) – das
-              6000px-Original wird vom Browser sonst unscharf heruntergerechnet */}
-          <img src="/logo-header.png" alt="Bausch & Partners Logistics" className="h-12 w-auto lg:h-16" />
+          {/* Pixelgenaue Logo-Varianten je Bildschirmdichte (Lanczos + Nachschärfung):
+              der Browser skaliert nicht mehr selbst → maximale Schärfe, auch bei
+              Windows-Displayskalierung 125/150 %. Desktop 64px (lg:h-16),
+              Mobil 48px (h-12) – Leistenhöhe unverändert. */}
+          <picture>
+            <source
+              media="(min-width: 1024px)"
+              srcSet="/logo-h64.png 1x, /logo-h96.png 1.5x, /logo-h128.png 2x, /logo-h192.png 3x"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-h48.png"
+              srcSet="/logo-h48.png 1x, /logo-h96.png 2x, /logo-h144.png 3x"
+              alt="Bausch & Partners Logistics"
+              className="h-12 w-auto lg:h-16"
+            />
+          </picture>
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
