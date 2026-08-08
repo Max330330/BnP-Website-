@@ -38,7 +38,7 @@ export function generateMetadata({ params }) {
   return {
     title: service.title,
     description: service.meta,
-    alternates: { canonical: (lang === 'en' ? '/en' : '') + '/leistungen/' + params.slug },
+    alternates: { canonical: (lang === 'en' ? '/en' : '') + '/leistungen/' + params.slug, languages: { de: '/leistungen/' + params.slug, en: '/en/leistungen/' + params.slug, 'x-default': '/leistungen/' + params.slug } },
   };
 }
 

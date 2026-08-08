@@ -106,13 +106,16 @@ export function generateMetadata({ params }) {
   };
 }
 
-// Strukturierte Firmendaten für Google (Rich Results)
+// Strukturierte Firmendaten für Google (Rich Results + lokale Suche/Maps).
+// LocalBusiness signalisiert Google ein Unternehmen mit physischem Standort –
+// das verknüpft die Website mit dem Google-Unternehmensprofil.
 const ORGANIZATION_JSONLD = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'LocalBusiness'],
   name: 'Bausch & Partners Logistics GmbH',
   url: 'https://www.bnp-logistics.com',
   logo: 'https://www.bnp-logistics.com/logo.png',
+  image: 'https://www.bnp-logistics.com/og.png',
   description:
     'Internationale Spedition aus Frankfurt: Transporte zu Land, zur See und in der Luft über ein geprüftes internationales Netzwerk.',
   address: {

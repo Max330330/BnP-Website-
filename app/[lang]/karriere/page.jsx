@@ -35,7 +35,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/karriere' } };
+  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/karriere', languages: { de: '/karriere', en: '/en/karriere', 'x-default': '/karriere' } } };
 }
 
 export default function KarrierePage({ params }) {

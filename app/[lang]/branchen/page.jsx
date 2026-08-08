@@ -61,7 +61,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/branchen' } };
+  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/branchen', languages: { de: '/branchen', en: '/en/branchen', 'x-default': '/branchen' } } };
 }
 
 export default function BranchenPage({ params }) {

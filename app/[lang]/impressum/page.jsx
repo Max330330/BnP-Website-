@@ -51,7 +51,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription, robots: { index: false }, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/impressum' } };
+  return { title: t.metaTitle, description: t.metaDescription, robots: { index: false }, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/impressum', languages: { de: '/impressum', en: '/en/impressum', 'x-default': '/impressum' } } };
 }
 
 function Block({ title, children }) {

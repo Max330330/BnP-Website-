@@ -102,7 +102,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/ueber-uns' } };
+  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/ueber-uns', languages: { de: '/ueber-uns', en: '/en/ueber-uns', 'x-default': '/ueber-uns' } } };
 }
 
 export default function UeberUnsPage({ params }) {

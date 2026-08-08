@@ -104,7 +104,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   // Kanonische URL der Startseite: '/' (DE) bzw. '/en' – relativ zur metadataBase
-  return { alternates: { canonical: params.lang === 'en' ? '/en' : '/' } };
+  return { alternates: { canonical: params.lang === 'en' ? '/en' : '/', languages: { de: '/', en: '/en', 'x-default': '/' } } };
 }
 
 export default function Home({ params }) {
