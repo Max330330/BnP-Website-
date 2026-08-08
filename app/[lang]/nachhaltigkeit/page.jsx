@@ -133,7 +133,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription };
+  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/nachhaltigkeit' } };
 }
 
 export default function NachhaltigkeitPage({ params }) {

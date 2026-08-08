@@ -79,8 +79,8 @@ export function generateMetadata({ params }) {
     metadataBase: new URL('https://www.bnp-logistics.com'),
     title: m.title,
     description: m.description,
-    // './' wird pro Route relativ zu metadataBase aufgelöst → jede Seite erhält ihre eigene Canonical-URL
-    alternates: { canonical: './' },
+    // Canonical-URLs werden pro Seite explizit gesetzt ('./' würde hier den
+    // internen /de-Pfad treffen, der nach außen nur als Umleitung existiert)
     keywords: m.keywords,
     openGraph: {
       type: 'website',

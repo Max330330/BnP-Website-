@@ -89,7 +89,7 @@ const T = {
 
 export function generateMetadata({ params }) {
   const t = T[params.lang === 'en' ? 'en' : 'de'];
-  return { title: t.metaTitle, description: t.metaDescription, robots: { index: false } };
+  return { title: t.metaTitle, description: t.metaDescription, robots: { index: false }, alternates: { canonical: (params.lang === 'en' ? '/en' : '') + '/datenschutz' } };
 }
 
 function Block({ title, children }) {
