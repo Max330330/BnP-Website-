@@ -1,6 +1,6 @@
 import { SERVICES } from '@/lib/services';
 
-const BASE = 'https://bnp-logistics.com';
+const BASE = 'https://www.bnp-logistics.com';
 
 export default function sitemap() {
   const paths = [

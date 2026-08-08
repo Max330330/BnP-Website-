@@ -76,7 +76,7 @@ export function generateMetadata({ params }) {
   const lang = isLocale(params.lang) ? params.lang : 'de';
   const m = META[lang];
   return {
-    metadataBase: new URL('https://bnp-logistics.com'),
+    metadataBase: new URL('https://www.bnp-logistics.com'),
     title: m.title,
     description: m.description,
     // './' wird pro Route relativ zu metadataBase aufgelöst → jede Seite erhält ihre eigene Canonical-URL
@@ -111,8 +111,8 @@ const ORGANIZATION_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Bausch & Partners Logistics GmbH',
-  url: 'https://bnp-logistics.com',
-  logo: 'https://bnp-logistics.com/logo.png',
+  url: 'https://www.bnp-logistics.com',
+  logo: 'https://www.bnp-logistics.com/logo.png',
   description:
     'Internationale Spedition aus Frankfurt: Transporte zu Land, zur See und in der Luft über ein geprüftes internationales Netzwerk.',
   address: {
