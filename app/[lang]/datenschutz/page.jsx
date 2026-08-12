@@ -39,7 +39,7 @@ const T = {
       'Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten zu beschweren.',
     s7: '7. Cookies und Analyse',
     s7p1:
-      'Diese Website setzt derzeit keine Analyse- oder Marketing-Cookies ein. Sollten künftig Tracking- oder Analysedienste eingesetzt werden, holen wir hierfür Ihre Einwilligung über einen Cookie-Hinweis ein.',
+      'Diese Website setzt keine Analyse- oder Marketing-Cookies ein. Zur Reichweitenmessung nutzen wir Vercel Web Analytics, eine cookielose Statistikfunktion unseres Hosting-Anbieters Vercel Inc. (USA): Seitenaufrufe werden dabei ausschließlich anonymisiert erfasst; es werden keine Cookies gesetzt und keine besucherübergreifenden Profile gebildet. Rechtsgrundlage ist unser berechtigtes Interesse an der Analyse der Website-Nutzung (Art. 6 Abs. 1 lit. f DSGVO). Sollten künftig einwilligungspflichtige Tracking-Dienste eingesetzt werden, holen wir hierfür Ihre Einwilligung über einen Cookie-Hinweis ein.',
     phone: 'Telefon',
     email: 'E-Mail',
   },
@@ -81,7 +81,7 @@ const T = {
       'You also have the right to lodge a complaint with a data protection supervisory authority regarding the processing of your personal data.',
     s7: '7. Cookies and analytics',
     s7p1:
-      'This website currently does not use any analytics or marketing cookies. Should tracking or analytics services be used in the future, we will obtain your consent via a cookie notice.',
+      'This website does not use any analytics or marketing cookies. For reach measurement we use Vercel Web Analytics, a cookieless statistics feature provided by our hosting provider Vercel Inc. (USA): page views are recorded in anonymised form only; no cookies are set and no cross-visitor profiles are created. The legal basis is our legitimate interest in analysing the use of our website (Art. 6 (1) (f) GDPR). Should consent-based tracking services be used in the future, we will obtain your consent via a cookie notice.',
     phone: 'Phone',
     email: 'E-mail',
   },

@@ -1,5 +1,6 @@
 import '../globals.css';
 import { Inter, Manrope } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -157,6 +158,8 @@ export default function RootLayout({ children, params }) {
           {children}
           <Footer lang={lang} />
         </MotionProvider>
+        {/* Vercel Web Analytics: cookielose Besucherstatistik (kein Banner nötig) */}
+        <Analytics />
       </body>
     </html>
   );
